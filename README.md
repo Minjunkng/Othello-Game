@@ -1,28 +1,23 @@
-# Othello Game Project
-This project is a complete implementation of the classic Othello (Reversi) board game in Java. The game supports multiple player types including human players, random AI, and greedy AI. It also includes statistical analysis tools for evaluating game strategies. Created for a CSC206 Assignment for the University of Toronto.
+# Othello (Reversi) in Java
 
-**Core Game Engine**
-- OthelloBoard: Manages the game board state, token placement, and flip logic
-- Othello: Main game controller handling turn management, move validation, and game state
-- Complete Othello rules implementation including valid move checking and token flipping
+A console implementation of Othello (Reversi) written in Java. The board
+engine validates moves, flips captured pieces, and tracks the game state.
+Controllers support human versus human, human versus random or greedy
+players, and automated strategy matchups.
 
-**Player Types**
-- Human Player: Interactive console-based input
-- Random AI: Makes random valid moves
-- Greedy AI: Always chooses the move that flips the maximum number of opponent tokens
+## Run
 
-**Game Controllers**
-- Human vs Human: Two human players competing
-- Human vs Random: Human player against random AI
-- Human vs Greedy: Human player against greedy AI
-- Random vs Random: Two random AIs competing (for statistical analysis)
-- Random vs Greedy: Random AI against greedy AI (for strategy comparison)
+From the repository root, compile the Java source and run the two-player
+controller.
 
-**Statistical Analysis**
-- Distribution Analysis: Calculates probability distributions for game outcomes
-- Hypothesis Testing: Tests whether player order provides advantage in random vs random games
-- Mass Simulation: Runs 10,000+ games to gather statistical data
+```sh
+javac -d out src/main/java/ca/utoronto/utm/assignment1/othello/*.java
+java -cp out ca.utoronto.utm.assignment1.othello.OthelloControllerHumanVSHuman
+```
 
-**Technologies**
-- Java
-- OOP principles
+The same package contains `OthelloControllerHumanVSRandom`,
+`OthelloControllerHumanVSGreedy`, `OthelloControllerRandomVSRandom`, and
+`OthelloControllerRandomVSGreedy`. Run `Distribution` to simulate batches of
+games and inspect outcome frequencies.
+
+Developed as a University of Toronto course project.
